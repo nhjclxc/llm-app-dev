@@ -3,8 +3,8 @@
 
 ```shell
 ## 1️⃣ 初始化项目
-uv init stage3
-cd stage3
+uv init stage3-rag
+cd stage3-rag
 ## 2️⃣ 创建虚拟环境
 uv venv --python 3.11
 ## 3️⃣ 激活环境
@@ -18,10 +18,16 @@ uv add numpy
 uv add pytest
 # 用于读取.env文件里面的key
 uv add python-dotenv
+# unstructured 原始文档加载库  
+uv add "unstructured[all-docs]"
+# torch 相关
+uv pip install torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0
 ## openai 官方客户端，tiktoken 官方编码器
 uv add openai tiktoken
+uv add "transformers>=4.40,<5"
 # 向量数据库 chromadb
-uv add chromadb
+uv add langchain-chroma chromadb
+uv add faiss-cpu
 ## 5️⃣ 运行代码
 uv run python main.py
 ## 6️⃣ 输出当前依赖
@@ -29,7 +35,13 @@ uv pip freeze > requirements.txt
 ## 锁定依赖
 uv lock
 ## 安装依赖
-pip install -r requirements.txt
-uv pip install -r requirements.txt
+uv add -r requirements.txt
+
+
 
 ```
+
+将 all-in-rag 里面的数据复制到本地
+cp -r all-in-rag/data/* llm-app-dev/stage3-rag/data
+
+

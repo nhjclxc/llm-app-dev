@@ -20,6 +20,10 @@ model_chat = os.getenv("QWEN_MODEL")
 base_url = os.getenv("BASE_URL")
 embedding_model = os.getenv("EMBEDDING_MODEL")
 
+aihubmix_api_key = os.getenv("AIHUBMIX_API_KEY")
+aihubmix_model = os.getenv("AIHUBMIX_MODEL")
+aihubmix_base_url = os.getenv("AIHUBMIX_BASE_URL")
+
 # 调用千问的语言模型
 # https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota
 # https://bailian.console.aliyun.com/cn-beijing/?tab=api#/api/?type=model&url=3016807

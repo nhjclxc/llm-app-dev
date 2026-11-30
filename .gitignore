@@ -269,3 +269,9 @@ go.work.sum
 *.pt
 *.pkl
 *.pth
+
+
+stage3-rag/data/C*
+stage3-rag/data/output
+stage3-rag/rag03_index_build/volumes
+stage3-rag/FlagEmbedding
