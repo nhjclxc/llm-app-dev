@@ -53,4 +53,15 @@ def get_openai_client(api_key: str = qwen_api_key, base_url: str = base_url) -> 
         max_retries=3,
     )
 
+from langchain_openai import ChatOpenAI
+
+def get_langchain_chat_openai_client(api_key: str = qwen_api_key, base_url: str = base_url) -> ChatOpenAI:
+    """ 获取 openai 官方的客户端对象 """
+    return ChatOpenAI(
+        model=model_chat,
+        base_url=base_url,
+        api_key=api_key,
+        temperature=0,
+    )
+
 

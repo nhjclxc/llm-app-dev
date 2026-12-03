@@ -25,9 +25,10 @@ uv pip install torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0
 ## openai 官方客户端，tiktoken 官方编码器
 uv add openai tiktoken
 uv add "transformers>=4.40,<5"
-# 向量数据库 chromadb
+# 向量数据库
 uv add langchain-chroma chromadb
 uv add faiss-cpu
+uv add pymilvus
 ## 5️⃣ 运行代码
 uv run python main.py
 ## 6️⃣ 输出当前依赖

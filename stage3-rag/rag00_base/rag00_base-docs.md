@@ -728,7 +728,7 @@ def retrieve(collection, embedder: EmbeddingClient, question: str, top_k: int = 
     if not question.strip():
         return []
 
-    query_vector = embedder.embed_query(question)
+    query_vector = embedder.embed_image(question)
     result = collection.query(
         query_embeddings=[query_vector],
         n_results=top_k,
