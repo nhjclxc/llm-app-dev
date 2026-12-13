@@ -277,3 +277,5 @@ stage3-rag/data/models
 stage3-rag/data/HowToCook
 stage3-rag/rag03_index_build/volumes
 stage3-rag/FlagEmbedding
+
+**/output

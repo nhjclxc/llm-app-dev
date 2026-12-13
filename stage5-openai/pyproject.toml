@@ -1,0 +1,14 @@
+[project]
+name = "stage5-openai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "jupyter-nbextensions-configurator>=0.6.4",
+    "jupyterlab>=4.6.7",
+    "openai>=3.68.0",
+    "pytest>=9.2.0",
+    "python-dotenv>=1.2.4",
+    "tiktoken>=0.14.0",
+]
