@@ -45,7 +45,3 @@ uv add -r requirements.txt
 
 ```
 
-将 all-in-rag 里面的数据复制到本地
-cp -r all-in-rag/data/* llm-app-dev/stage5-openai/data
-
-
