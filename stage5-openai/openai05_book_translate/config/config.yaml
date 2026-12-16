@@ -1,0 +1,9 @@
+
+openai:
+  base_url: ""
+  api_key: ""
+  model: ""
+
+common:
+  output_file_format: "txt"
+
