@@ -22,7 +22,7 @@ uv add pytest
 # 用于读取.env文件里面的key
 uv add python-dotenv
 # unstructured 原始文档加载库  
-uv add "unstructured[all-docs]"
+uv add "unstructured[pdf,docx,md]"
 # torch 相关
 uv pip install torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0
 ## openai 官方客户端，tiktoken 官方分词工具包

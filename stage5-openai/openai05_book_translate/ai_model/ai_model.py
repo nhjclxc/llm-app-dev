@@ -61,7 +61,7 @@ class OpenAIAIModel(BaseAIModel):
             # 请求将发送到哪个 API 根地址
             base_url=base_url,
             # 客户端级默认超时
-            timeout=30.0,
+            timeout=30.0 * 30,
             # 控制 SDK 层面的自动重试次数。
             max_retries=3,
         )
@@ -94,7 +94,7 @@ class OpenAIAIModel(BaseAIModel):
                 {
                     'role': 'user',
                     'content': [
-                        {'type': 'input_text', 'text': '翻译这个文件的内容'},
+                        # {'type': 'input_text', 'text': '翻译这个文件的内容'},
                         {'type': 'input_file', 'file_url': file_url}
                     ]
                 }
@@ -108,8 +108,9 @@ class OpenAIAIModel(BaseAIModel):
         # 必须先将文件上传给模型，之后再拿着file_id调用大模型解析
         # https://papers.neurips.cc/paper/7181-attention-is-all-you-need.pdf
         # https://arxiv.org/pdf/1706.03762
+        # 官方文档：https://developers.openai.com/api/docs/guides/file-inputs?api-mode=responses
 
-        with open(file_path, 'r', encoding='utf-8') as f:
+        with open(file_path, 'rb') as f:
             uploaded_file = self.client.files.create(
                 file=f,
                 purpose="user_data"
@@ -190,6 +191,35 @@ def test_ai_model():
     print(flag)
     print(translate_content)
 
+
+    pass
+
+
+def test_ai_model_file():
+
+    openai_aimodel = OpenAIAIModel(model_helper.base_url, model_helper.api_key, model_helper.model)
+
+    file_path = Path("./../../data/test.md")
+    translate_content, flag = openai_aimodel.translate_local(file_path)
+
+    print(flag)
+    print(translate_content)
+
+    pass
+
+
+
+def test_ai_model_net_file():
+
+    openai_aimodel = OpenAIAIModel(model_helper.base_url, model_helper.api_key, model_helper.model)
+
+    file_url = "https://papers.neurips.cc/paper/7181-attention-is-all-you-need.pdf"
+    file_url = "https://www.ipa-online.org/UserFiles/file/SampleAbstract.pdf"
+    # The current model does not support PDF file input.
+    translate_content, flag = openai_aimodel.translate_net_file(file_url)
+
+    print(flag)
+    print(translate_content)
 
     pass
 

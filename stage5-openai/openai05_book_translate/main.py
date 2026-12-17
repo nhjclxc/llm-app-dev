@@ -107,7 +107,7 @@ def load_env():
 
 def main():
     base_url, api_key, model = load_env()
-    print(base_url, api_key, model )
+    print("默认的大模型配置：", base_url, api_key, model )
 
     args = parse_arguments()
     print("读取到的参数：", args)
@@ -134,4 +134,4 @@ if __name__ == '__main__':
     main()
 
 
-# uv run python -m openai05_book_translate.main --input=D:\code\py\llm-app-dev\stage5-openai\data\paper.pdf --output=./output --output-file-format=pdf
+# uv run python -m openai05_book_translate.main --input=/Users/lxc20250729/lxc/code/llm-app-dev/stage5-openai/data/paper.pdf --output=./output --output-file-format=pdf
