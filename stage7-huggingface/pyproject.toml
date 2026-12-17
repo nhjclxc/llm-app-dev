@@ -1,0 +1,14 @@
+[project]
+name = "stage7-huggingface"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.16.0",
+    "datasets>=5.0.1",
+    "evaluate>=0.4.6",
+    "pytest>=9.2.0",
+    "timm>=1.0.32",
+    "transformers>=4.40,<5",
+]

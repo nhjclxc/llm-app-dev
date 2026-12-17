@@ -6,7 +6,7 @@
 uv init stage6-rag
 cd stage6-rag
 ## 2️⃣ 创建虚拟环境
-uv venv --python 3.11
+uv venv --python 3.12
 ## 3️⃣ 激活环境
 # Windows 
 .venv\Scripts\activate
@@ -41,8 +41,4 @@ uv add -r requirements.txt
 
 
 ```
-
-将 all-in-rag 里面的数据复制到本地
-cp -r all-in-rag/data/* llm-app-dev/stage6-rag/data
-
 

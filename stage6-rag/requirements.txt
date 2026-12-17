@@ -290,5 +290,4 @@ wrapt==2.5.2
 xlrd==2.0.2
 xlsxwriter==3.3.5
 xxhash==4.1.0
-yarl==1.25.1
 zstandard==0.25.0

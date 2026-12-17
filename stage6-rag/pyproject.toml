@@ -16,3 +16,8 @@ dependencies = [
     "transformers>=4.40,<5",
     "unstructured[all-docs]>=0.27.38",
 ]
+
+[tool.uv.workspace]
+members = [
+    "FlagEmbedding/research/visual_bge",
+]
